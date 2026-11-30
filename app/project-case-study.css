@@ -69,7 +69,7 @@
 .scroll-companion[data-section="projects"] { visibility: hidden; }
 @media (min-width: 900px) {
   .project-case-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-case-list > .project-case:only-child:not([data-view="expanded"]) { grid-column: 1 / -1; width: min(100%, 548px); justify-self: center; }
+  .project-case-list > .project-case:last-child:nth-child(odd):not([data-view="expanded"]) { grid-column: 1 / -1; width: min(100%, 548px); justify-self: center; }
   .project-case[data-view="expanded"] .project-case-body { grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: 3rem; }
   .project-case[data-view="expanded"] .project-case-media { position: sticky; top: 7rem; width: min(100%, 380px); }
 }

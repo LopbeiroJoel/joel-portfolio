@@ -1,4 +1,6 @@
 import type { Project } from "@/types";
+import { growthData } from "@/data/growth-data";
+import { noteSetPiece } from "@/data/note-set-piece";
 
 export const projects: Project[] = [
   {
@@ -194,4 +196,6 @@ export const projects: Project[] = [
       },
     },
   },
+  growthData,
+  noteSetPiece,
 ];

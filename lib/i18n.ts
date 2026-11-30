@@ -4,6 +4,10 @@ export type Locale = "fr" | "en" | "pt";
 type Pair = readonly [string, string];
 export const translations: Record<string, Pair> = {
   "Compétences acquises sur ce projet": ["Skills gained through this project", "Competências adquiridas com este projeto"],
+  "Axes de travail": ["Areas to develop", "Áreas a desenvolver"],
+  "Structuration des données de match": ["Match data modelling", "Estruturação de dados de jogo"],
+  "Représentation graphique des actions": ["Visual representation of plays", "Representação gráfica das jogadas"],
+  "Ouvrez le détail pour découvrir les fonctionnalités prévues et les axes de travail du projet.": ["Open the details to explore the planned features and areas to develop.", "Abra os detalhes para conhecer as funcionalidades previstas e as áreas a desenvolver."],
   "Outils et technologies utilisés": ["Tools and technologies used", "Ferramentas e tecnologias utilizadas"],
   "Pour en savoir plus sur le projet et les compétences acquises, ouvrez le détail.": ["Open the project details to learn more about the project and the skills gained.", "Abra os detalhes do projeto para saber mais sobre o projeto e as competências adquiridas."],
   "Voir toutes les étapes et leurs compétences": ["View every stage and its skills", "Ver todas as etapas e as respetivas competências"],

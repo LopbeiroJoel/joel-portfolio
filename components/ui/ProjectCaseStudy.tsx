@@ -17,6 +17,8 @@ export default function ProjectCaseStudy({ project, onHide }: { project: Project
   const { locale, t } = useLocale();
   const content = project.content[locale];
   const labels = copy[locale];
+  const skills = project.acquiredSkills ?? project.plannedSkills ?? [];
+  const skillsTitle = t(project.plannedSkills?.length ? "Axes de travail" : "Compétences acquises sur ce projet");
   const [view, setView] = useState<View>("normal");
   const [highlighted, setHighlighted] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -62,14 +64,16 @@ export default function ProjectCaseStudy({ project, onHide }: { project: Project
           <h3 id={`${project.id}-title`} className="project-case-title">{project.title}<span className="accent">.</span></h3>
           {project.status && <p className="project-case-status">{project.status[locale]}</p>}
           {view === "normal" && <div className="project-case-summary"><p>{content.summary[0]}</p></div>}
-          {view !== "compact" && Boolean(project.acquiredSkills?.length) && <div className="project-acquired-skills">
-            <h4>{t("Compétences acquises sur ce projet")}</h4>
-            <ul aria-label={t("Compétences acquises sur ce projet")}>
-              {project.acquiredSkills!.map(skill => <li key={skill}>{t(skill)}</li>)}
+          {view !== "compact" && skills.length > 0 && <div className="project-acquired-skills">
+            <h4>{skillsTitle}</h4>
+            <ul aria-label={skillsTitle}>
+              {skills.map(skill => <li key={skill}>{t(skill)}</li>)}
             </ul>
           </div>}
           {view === "normal" && <p id={`${project.id}-details-hint`} className="project-case-hint">
-            {t("Pour en savoir plus sur le projet et les compétences acquises, ouvrez le détail.")}
+            {t(project.plannedSkills?.length
+              ? "Ouvrez le détail pour découvrir les fonctionnalités prévues et les axes de travail du projet."
+              : "Pour en savoir plus sur le projet et les compétences acquises, ouvrez le détail.")}
           </p>}
           <button ref={toggleRef} type="button" className="project-case-toggle"
             aria-expanded={expanded} aria-controls={detailsId}
